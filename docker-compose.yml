@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: uspto-reaction-gnn-postgres
+    environment:
+      POSTGRES_USER: reaction_gnn
+      POSTGRES_PASSWORD: reaction_gnn
+      POSTGRES_DB: reaction_gnn
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reaction_gnn -d reaction_gnn"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
