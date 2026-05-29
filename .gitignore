@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Data: keep directory placeholders, ignore generated contents
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/pyg/*
+!data/pyg/.gitkeep
+
+# Model artifacts
+checkpoints/
+runs/
+wandb/
+mlruns/
+
+# PostgreSQL / Docker local state
+postgres_data/
+pgdata/
+*.db
+*.sqlite
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/

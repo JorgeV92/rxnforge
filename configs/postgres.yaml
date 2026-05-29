@@ -1,0 +1,8 @@
+database:
+  url: postgresql+psycopg://reaction_gnn:reaction_gnn@localhost:5432/reaction_gnn
+  echo: false
+
+load:
+  source: USPTO
+  raw_dir: data/raw
+  default_split: train
