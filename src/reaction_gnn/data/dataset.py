@@ -13,7 +13,11 @@ from reaction_gnn.data.featurize import (
     FingerprintConfig,
     reactants_products_to_data,
 )
-from reaction_gnn.data.splits import extract_reactants_products, read_reaction_split, row_reaction_id
+from reaction_gnn.data.splits import (
+    extract_reactants_products,
+    read_reaction_split,
+    row_reaction_id,
+)
 
 
 class ReactionGraphDataset(InMemoryDataset):

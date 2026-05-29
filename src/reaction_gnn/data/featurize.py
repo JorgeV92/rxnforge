@@ -10,7 +10,11 @@ from rdkit import Chem, DataStructs
 from rdkit.Chem import AllChem
 from torch_geometric.data import Data
 
-from reaction_gnn.data.smiles import canonicalize_reaction_side, split_molecules, split_reaction_smiles
+from reaction_gnn.data.smiles import (
+    canonicalize_reaction_side,
+    split_molecules,
+    split_reaction_smiles,
+)
 
 ATOM_FEATURE_SIZE = 8
 EDGE_FEATURE_SIZE = 4
@@ -34,7 +38,10 @@ def molecule_to_graph(smiles: str, molecule_id: int = 0) -> Data:
     if mol.GetNumAtoms() == 0:
         raise FeaturizationError(f"molecule has no atoms: {smiles}")
 
-    x = torch.tensor([atom_features(atom, molecule_id) for atom in mol.GetAtoms()], dtype=torch.float)
+    x = torch.tensor(
+        [atom_features(atom, molecule_id) for atom in mol.GetAtoms()],
+        dtype=torch.float,
+    )
     edge_index, edge_attr = bond_features(mol)
 
     data = Data(x=x, edge_index=edge_index, edge_attr=edge_attr)

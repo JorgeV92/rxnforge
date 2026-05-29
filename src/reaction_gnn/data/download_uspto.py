@@ -8,7 +8,10 @@ from pathlib import Path
 import pandas as pd
 
 
-def download_uspto(output_dir: str | Path = "data/raw", limit: int | None = None) -> dict[str, Path]:
+def download_uspto(
+    output_dir: str | Path = "data/raw",
+    limit: int | None = None,
+) -> dict[str, Path]:
     """Download USPTO splits with PyTDC and write train/valid/test CSV files."""
     from tdc.generation import Reaction
 
@@ -59,7 +62,11 @@ def _prepare_split_frame(
 
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Download USPTO reaction splits through PyTDC.")
-    parser.add_argument("--output-dir", default="data/raw", help="Directory for raw split CSV files.")
+    parser.add_argument(
+        "--output-dir",
+        default="data/raw",
+        help="Directory for raw split CSV files.",
+    )
     parser.add_argument("--limit", type=int, default=None, help="Optional per-split row limit.")
     return parser
 

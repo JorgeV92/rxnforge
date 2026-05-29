@@ -155,10 +155,14 @@ def build_model(model_type: str, **kwargs) -> nn.Module:
         return GINReactionModel(**kwargs)
     if normalized == "gat":
         return GATReactionModel(**kwargs)
-    raise ValueError(f"unknown model type '{model_type}'. Expected gcn, gin, or gat.")
+    raise ValueError(
+        f"unknown model type '{model_type}'. Expected gcn, gin, or gat."
+    )
 
 
-def _unpack_batch(data: Data | Batch) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+def _unpack_batch(
+    data: Data | Batch,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
     x = data.x
     edge_index = data.edge_index
     edge_attr = data.edge_attr

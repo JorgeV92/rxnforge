@@ -15,7 +15,11 @@ from reaction_gnn.training.utils import resolve_device
 
 
 @torch.no_grad()
-def evaluate_model(model: torch.nn.Module, loader: DataLoader, device: torch.device) -> dict[str, float]:
+def evaluate_model(
+    model: torch.nn.Module,
+    loader: DataLoader,
+    device: torch.device,
+) -> dict[str, float]:
     """Evaluate a model over a dataloader."""
     model.eval()
     totals = {"bce": 0.0, "bit_accuracy": 0.0, "tanimoto": 0.0}

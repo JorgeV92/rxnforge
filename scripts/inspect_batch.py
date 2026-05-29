@@ -9,9 +9,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from torch_geometric.loader import DataLoader
+from torch_geometric.loader import DataLoader  # noqa: E402
 
-from reaction_gnn.data.dataset import ReactionGraphDataset
+from reaction_gnn.data.dataset import ReactionGraphDataset  # noqa: E402
 
 
 def build_arg_parser() -> argparse.ArgumentParser:

@@ -7,7 +7,11 @@ import pytest
 pytestmark = pytest.mark.skipif(find_spec("rdkit") is None, reason="RDKit is not installed")
 
 if find_spec("rdkit") is not None:
-    from reaction_gnn.data.smiles import canonicalize_smiles, split_molecules, split_reaction_smiles
+    from reaction_gnn.data.smiles import (  # noqa: E402
+        canonicalize_smiles,
+        split_molecules,
+        split_reaction_smiles,
+    )
 
 
 def test_canonicalize_smiles_returns_canonical_form() -> None:

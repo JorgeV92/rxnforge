@@ -9,11 +9,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from reaction_gnn.data.dataset import ReactionGraphDataset
+from reaction_gnn.data.dataset import ReactionGraphDataset  # noqa: E402
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Build PyG graph datasets from raw USPTO CSV files.")
+    parser = argparse.ArgumentParser(
+        description="Build PyG graph datasets from raw USPTO CSV files."
+    )
     parser.add_argument("--root", default="data")
     parser.add_argument("--split", default="all", help="train, valid, test, or all")
     parser.add_argument("--limit", type=int, default=None)

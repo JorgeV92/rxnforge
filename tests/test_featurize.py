@@ -4,11 +4,14 @@ from importlib.util import find_spec
 
 import pytest
 
-HAS_GRAPH_DEPS = all(find_spec(package) is not None for package in ("rdkit", "torch", "torch_geometric"))
+HAS_GRAPH_DEPS = all(
+    find_spec(package) is not None
+    for package in ("rdkit", "torch", "torch_geometric")
+)
 pytestmark = pytest.mark.skipif(not HAS_GRAPH_DEPS, reason="RDKit/PyTorch/PyG are not installed")
 
 if HAS_GRAPH_DEPS:
-    from reaction_gnn.data.featurize import (
+    from reaction_gnn.data.featurize import (  # noqa: E402
         ATOM_FEATURE_SIZE,
         EDGE_FEATURE_SIZE,
         FeaturizationError,
