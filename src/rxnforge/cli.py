@@ -1,4 +1,4 @@
-"""Typer CLI for the reaction GNN project."""
+"""Typer CLI for the RxnForge project."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from pathlib import Path
 
 import typer
 
-app = typer.Typer(help="USPTO reaction graph neural network utilities.")
+app = typer.Typer(help="RxnForge utilities.")
 
 
 @app.command("download")
@@ -15,7 +15,7 @@ def download(
     output_dir: Path = typer.Option(Path("data/raw"), help="Output directory for raw splits."),
 ) -> None:
     """Download USPTO splits through PyTDC."""
-    from reaction_gnn.data.download_uspto import download_uspto
+    from rxnforge.data.download_uspto import download_uspto
 
     written = download_uspto(output_dir=output_dir, limit=limit)
     for split_name, path in written.items():
@@ -31,7 +31,7 @@ def build_graphs(
     fingerprint_radius: int = typer.Option(2, help="Morgan fingerprint radius."),
 ) -> None:
     """Build PyG graph datasets from raw split CSV files."""
-    from reaction_gnn.data.dataset import ReactionGraphDataset
+    from rxnforge.data.dataset import ReactionGraphDataset
 
     splits = ("train", "valid", "test") if split == "all" else (split,)
     for split_name in splits:
@@ -55,8 +55,8 @@ def train(
     model_type: str | None = typer.Option(None, help="gcn, gin, or gat"),
     device: str | None = typer.Option(None, help="auto, cpu, cuda, or mps"),
 ) -> None:
-    """Train a baseline reaction GNN."""
-    from reaction_gnn.training.train import train_from_config
+    """Train a baseline reaction model."""
+    from rxnforge.training.train import train_from_config
 
     checkpoint = train_from_config(
         config_path=config,
@@ -79,7 +79,7 @@ def evaluate(
     device: str = typer.Option("auto", help="auto, cpu, cuda, or mps"),
 ) -> None:
     """Evaluate a trained checkpoint."""
-    from reaction_gnn.training.evaluate import evaluate_checkpoint
+    from rxnforge.training.evaluate import evaluate_checkpoint
 
     metrics = evaluate_checkpoint(
         checkpoint_path=checkpoint,
@@ -100,7 +100,7 @@ def load_db(
     database_url: str | None = typer.Option(None, help="Override DATABASE_URL."),
 ) -> None:
     """Load downloaded USPTO split metadata into PostgreSQL."""
-    from reaction_gnn.db.load_to_postgres import load_split_to_postgres
+    from rxnforge.db.load_to_postgres import load_split_to_postgres
 
     inserted = load_split_to_postgres(
         split=split,

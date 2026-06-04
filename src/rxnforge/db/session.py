@@ -9,9 +9,9 @@ from contextlib import contextmanager
 from sqlalchemy import Engine, create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
-from reaction_gnn.db.models import Base
+from rxnforge.db.models import Base
 
-DEFAULT_DATABASE_URL = "postgresql+psycopg://reaction_gnn:reaction_gnn@localhost:5432/reaction_gnn"
+DEFAULT_DATABASE_URL = "postgresql+psycopg://rxnforge:rxnforge@localhost:5432/rxnforge"
 
 
 def database_url_from_env(database_url: str | None = None) -> str:

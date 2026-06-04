@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from reaction_gnn.data.dataset import ReactionGraphDataset  # noqa: E402
+from rxnforge.data.dataset import ReactionGraphDataset  # noqa: E402
 
 
 def build_arg_parser() -> argparse.ArgumentParser:

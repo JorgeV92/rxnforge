@@ -1,6 +1,6 @@
 """GNN model definitions."""
 
-from reaction_gnn.models.gnn import (
+from rxnforge.models.gnn import (
     GATReactionModel,
     GCNReactionModel,
     GINReactionModel,

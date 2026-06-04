@@ -1,4 +1,4 @@
-"""Train the baseline reaction GNN."""
+"""Train the baseline RxnForge."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from reaction_gnn.training.train import main  # noqa: E402
+from rxnforge.training.train import main  # noqa: E402
 
 
 if __name__ == "__main__":

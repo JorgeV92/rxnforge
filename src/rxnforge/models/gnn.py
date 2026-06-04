@@ -8,7 +8,7 @@ from torch.nn import functional as F
 from torch_geometric.data import Batch, Data
 from torch_geometric.nn import GATv2Conv, GCNConv, GINEConv
 
-from reaction_gnn.models.readout import pool_graph_embeddings
+from rxnforge.models.readout import pool_graph_embeddings
 
 
 class PredictionHead(nn.Module):

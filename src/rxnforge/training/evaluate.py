@@ -1,4 +1,4 @@
-"""Evaluation helpers for trained reaction GNN checkpoints."""
+"""Evaluation helpers for trained RxnForge checkpoints."""
 
 from __future__ import annotations
 
@@ -8,10 +8,10 @@ from typing import Any
 import torch
 from torch_geometric.loader import DataLoader
 
-from reaction_gnn.data.dataset import ReactionGraphDataset
-from reaction_gnn.models.gnn import build_model
-from reaction_gnn.training.metrics import compute_fingerprint_metrics
-from reaction_gnn.training.utils import resolve_device
+from rxnforge.data.dataset import ReactionGraphDataset
+from rxnforge.models.gnn import build_model
+from rxnforge.training.metrics import compute_fingerprint_metrics
+from rxnforge.training.utils import resolve_device
 
 
 @torch.no_grad()

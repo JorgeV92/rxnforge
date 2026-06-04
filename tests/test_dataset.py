@@ -15,8 +15,8 @@ import pandas as pd
 if HAS_GRAPH_DEPS:
     from torch_geometric.loader import DataLoader  # noqa: E402
 
-    from reaction_gnn.data.dataset import ReactionGraphDataset  # noqa: E402
-    from reaction_gnn.models.gnn import GINReactionModel  # noqa: E402
+    from rxnforge.data.dataset import ReactionGraphDataset  # noqa: E402
+    from rxnforge.models.gnn import GINReactionModel  # noqa: E402
 
 
 def test_tiny_dataset_processes_to_pyg_data(tmp_path) -> None:

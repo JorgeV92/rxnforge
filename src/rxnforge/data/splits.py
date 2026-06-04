@@ -7,7 +7,7 @@ from typing import Any
 
 import pandas as pd
 
-from reaction_gnn.data.smiles import split_reaction_smiles
+from rxnforge.data.smiles import split_reaction_smiles
 
 REACTION_COLUMN_CANDIDATES = (
     "reaction",

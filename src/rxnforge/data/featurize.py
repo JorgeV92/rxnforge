@@ -10,7 +10,7 @@ from rdkit import Chem, DataStructs
 from rdkit.Chem import AllChem
 from torch_geometric.data import Data
 
-from reaction_gnn.data.smiles import (
+from rxnforge.data.smiles import (
     canonicalize_reaction_side,
     split_molecules,
     split_reaction_smiles,

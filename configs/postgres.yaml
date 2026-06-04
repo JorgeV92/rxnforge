@@ -1,5 +1,5 @@
 database:
-  url: postgresql+psycopg://reaction_gnn:reaction_gnn@localhost:5432/reaction_gnn
+  url: postgresql+psycopg://rxnforge:rxnforge@localhost:5432/rxnforge
   echo: false
 
 load:

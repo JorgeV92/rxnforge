@@ -9,14 +9,14 @@ import pandas as pd
 from rdkit import Chem
 from sqlalchemy import select
 
-from reaction_gnn.data.smiles import (
+from rxnforge.data.smiles import (
     canonicalize_reaction_side,
     canonicalize_smiles,
     split_molecules,
 )
-from reaction_gnn.data.splits import extract_reactants_products, read_reaction_split
-from reaction_gnn.db.models import MoleculeRecord, ReactionRecord
-from reaction_gnn.db.session import session_scope
+from rxnforge.data.splits import extract_reactants_products, read_reaction_split
+from rxnforge.db.models import MoleculeRecord, ReactionRecord
+from rxnforge.db.session import session_scope
 
 
 def load_split_to_postgres(

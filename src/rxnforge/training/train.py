@@ -11,11 +11,11 @@ import yaml
 from torch import nn
 from torch_geometric.loader import DataLoader
 
-from reaction_gnn.data.dataset import ReactionGraphDataset
-from reaction_gnn.models.gnn import build_model
-from reaction_gnn.training.evaluate import evaluate_model
-from reaction_gnn.training.metrics import compute_fingerprint_metrics
-from reaction_gnn.training.utils import resolve_device
+from rxnforge.data.dataset import ReactionGraphDataset
+from rxnforge.models.gnn import build_model
+from rxnforge.training.evaluate import evaluate_model
+from rxnforge.training.metrics import compute_fingerprint_metrics
+from rxnforge.training.utils import resolve_device
 
 
 def load_config(path: str | Path) -> dict[str, Any]:
@@ -166,7 +166,7 @@ def _train_one_epoch(
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Train a baseline reaction GNN.")
+    parser = argparse.ArgumentParser(description="Train a baseline reaction model.")
     parser.add_argument("--config", default="configs/baseline.yaml")
     parser.add_argument("--batch-size", type=int, default=None)
     parser.add_argument("--epochs", type=int, default=None)

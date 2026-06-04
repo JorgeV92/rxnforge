@@ -8,12 +8,12 @@ import torch
 from torch_geometric.data import InMemoryDataset
 from tqdm import tqdm
 
-from reaction_gnn.data.featurize import (
+from rxnforge.data.featurize import (
     FeaturizationError,
     FingerprintConfig,
     reactants_products_to_data,
 )
-from reaction_gnn.data.splits import (
+from rxnforge.data.splits import (
     extract_reactants_products,
     read_reaction_split,
     row_reaction_id,
@@ -63,7 +63,7 @@ class ReactionGraphDataset(InMemoryDataset):
     def download(self) -> None:
         missing = Path(self.raw_paths[0])
         raise FileNotFoundError(
-            f"Missing raw split {missing}. Run `reaction-gnn download` or "
+            f"Missing raw split {missing}. Run `rxnforge download` or "
             "`python scripts/download_data.py` first."
         )
 

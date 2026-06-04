@@ -11,7 +11,7 @@ HAS_GRAPH_DEPS = all(
 pytestmark = pytest.mark.skipif(not HAS_GRAPH_DEPS, reason="RDKit/PyTorch/PyG are not installed")
 
 if HAS_GRAPH_DEPS:
-    from reaction_gnn.data.featurize import (  # noqa: E402
+    from rxnforge.data.featurize import (  # noqa: E402
         ATOM_FEATURE_SIZE,
         EDGE_FEATURE_SIZE,
         FeaturizationError,

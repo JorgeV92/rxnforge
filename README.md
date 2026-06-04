@@ -1,41 +1,49 @@
-# uspto-reaction-gnn
+# RxnForge
 
-`uspto-reaction-gnn` is a PyTorch Geometric research project for representing
-organic chemical reactions as molecular graphs. It uses USPTO reaction data,
-RDKit-based molecular featurization, graph neural network encoders, and a
-baseline product-fingerprint prediction task. The project includes a
-reproducible data pipeline, optional PostgreSQL storage, training scripts,
-tests, and a roadmap toward graph-to-graph reaction prediction.
+RxnForge is a PyTorch Geometric research project for learning from organic
+reaction graphs. It turns USPTO reaction SMILES into reactant molecular graphs,
+trains graph neural network baselines, and evaluates how well the model predicts
+the product Morgan fingerprint.
 
-## Motivation
+The current baseline is intentionally practical:
 
-Chemical reactions are naturally structured objects: atoms, bonds, reagents,
-and products form graph-like inputs and outputs. This repository starts with a
-practical MVP before moving toward more advanced reaction modeling:
+Given reactant molecular graph(s), predict the product fingerprint.
 
-Given reactant molecular graph(s), predict the product Morgan fingerprint.
+That task keeps the first training loop small while exercising the same core
+pipeline needed for richer reaction outcome models: USPTO loading, RDKit
+canonicalization, graph construction, GNN encoding, fingerprint supervision,
+and optional reaction metadata storage.
 
-This keeps the first training loop simple while still exercising the core
-pipeline used in larger reaction outcome modeling systems:
+## How RxnForge Works
 
-- USPTO reaction data loading
-- RDKit reaction SMILES parsing and canonicalization
-- PyTorch Geometric graph construction
-- GNN encoders over disconnected reactant graphs
-- Product fingerprint prediction with BCE loss
-- Optional PostgreSQL storage for reaction metadata
+RxnForge moves a reaction through five stages:
+
+1. A USPTO reaction row is read from PyTDC or a local CSV split.
+2. The reaction SMILES is split into reactants and products.
+3. RDKit parses each reactant molecule and converts atoms and bonds into graph
+   features.
+4. Multiple reactant molecules are merged into one disconnected PyTorch
+   Geometric graph.
+5. A GCN, GIN, or GAT model pools the reactant graph embedding and predicts a
+   fixed-size Morgan fingerprint for the product side.
+
+The target is not a generated product molecule yet. It is a binary fingerprint,
+so the model learns which product substructure bits should be active. This is a
+useful MVP because it gives fast feedback on the data pipeline, graph encoder,
+loss, metrics, batching, and checkpointing before moving to graph-to-graph
+generation.
 
 ## Repository Layout
 
 ```text
-uspto-reaction-gnn/
+rxnforge/
 ├── configs/
 ├── data/
 │   ├── raw/
 │   ├── processed/
 │   └── pyg/
 ├── scripts/
-├── src/reaction_gnn/
+├── src/rxnforge/
 │   ├── data/
 │   ├── db/
 │   ├── models/
@@ -49,8 +57,8 @@ Only `.gitkeep` files are committed under `data/`.
 ## Setup
 
 ```bash
-git clone https://github.com/<my-username>/uspto-reaction-gnn.git
-cd uspto-reaction-gnn
+git clone https://github.com/<my-username>/rxnforge.git
+cd rxnforge
 
 python -m venv .venv
 source .venv/bin/activate
@@ -63,34 +71,106 @@ PyTorch and PyTorch Geometric installation can vary by platform and CUDA
 version. If the default `pip install` path does not match your machine, install
 the correct PyTorch build first, then install the remaining requirements.
 
-## MVP Workflow
+## End-to-End Example
 
 Download a small USPTO subset:
 
 ```bash
-python scripts/download_data.py --limit 10000
+rxnforge download --limit 10000
 ```
 
-Build PyTorch Geometric graph objects:
+This writes split CSV files to `data/raw/`:
+
+```text
+data/raw/train.csv
+data/raw/valid.csv
+data/raw/test.csv
+```
+
+Build graph tensors for all splits:
 
 ```bash
-python scripts/build_graph_dataset.py --limit 10000
+rxnforge build-graphs --limit 10000
 ```
 
-Train the baseline GNN:
+For each reaction, RxnForge builds a PyG `Data` object with:
+
+- `x`: atom features for all reactant atoms
+- `edge_index`: directed bond edges
+- `edge_attr`: bond features
+- `y`: product Morgan fingerprint bits
+- `reaction_id`, `reactants_smiles`, and `products_smiles` metadata
+
+Train a GIN baseline from the default config:
 
 ```bash
-python scripts/train_baseline.py --config configs/baseline.yaml
+rxnforge train --config configs/baseline.yaml
 ```
 
-Equivalent CLI commands are available after `pip install -e .`:
+Override a few training options from the CLI:
 
 ```bash
-reaction-gnn download --limit 10000
-reaction-gnn build-graphs --limit 10000
-reaction-gnn train --config configs/baseline.yaml
-reaction-gnn evaluate --checkpoint checkpoints/best.pt
+rxnforge train \
+  --config configs/baseline.yaml \
+  --model-type gat \
+  --hidden-dim 256 \
+  --batch-size 128 \
+  --epochs 20 \
+  --device auto
 ```
+
+Training prints metrics each epoch and writes checkpoints under
+`checkpoints/`:
+
+```text
+checkpoints/latest.pt
+checkpoints/best.pt
+```
+
+Evaluate the best checkpoint on the test split:
+
+```bash
+rxnforge evaluate --checkpoint checkpoints/best.pt --split test
+```
+
+Reported metrics include binary cross entropy, bit accuracy, and Tanimoto
+similarity between predicted and target fingerprints.
+
+## Python Example
+
+You can also use the featurizer and model directly:
+
+```python
+import torch
+
+from rxnforge.data.featurize import reaction_smiles_to_data
+from rxnforge.models.gnn import build_model
+
+graph = reaction_smiles_to_data(
+    "CCO.O=O>>CC=O.O",
+    reaction_id="toy_oxidation",
+)
+
+model = build_model(
+    "gin",
+    in_channels=graph.num_node_features,
+    output_dim=graph.y.size(-1),
+    hidden_dim=128,
+    num_layers=3,
+    edge_dim=graph.edge_attr.size(-1),
+)
+
+with torch.no_grad():
+    logits = model(graph)
+    probabilities = torch.sigmoid(logits)
+
+print(graph)
+print(probabilities.shape)
+```
+
+This example parses a toy reaction, builds the disconnected reactant graph,
+runs a GIN encoder over the atom and bond features, pools the graph embedding,
+and returns one probability per product fingerprint bit.
 
 ## Data Notes
 
@@ -103,8 +183,9 @@ data = Reaction(name="USPTO")
 split = data.get_split()
 ```
 
-Downloaded splits are saved under `data/raw/`. Processed graph tensors are saved
-under `data/pyg/`. These files can become large and should not be committed.
+Downloaded splits are saved under `data/raw/`. Processed graph tensors are
+saved under `data/pyg/`. These files can become large and should not be
+committed.
 
 ## Modeling Task
 
@@ -135,13 +216,19 @@ docker compose up -d postgres
 Load downloaded USPTO metadata:
 
 ```bash
-python -m reaction_gnn.db.load_to_postgres --split train --limit 10000
+rxnforge load-db --split train --limit 10000
+```
+
+The equivalent module command is:
+
+```bash
+python -m rxnforge.db.load_to_postgres --split train --limit 10000
 ```
 
 The default database URL is:
 
 ```text
-postgresql+psycopg://reaction_gnn:reaction_gnn@localhost:5432/reaction_gnn
+postgresql+psycopg://rxnforge:rxnforge@localhost:5432/rxnforge
 ```
 
 Override it with:
@@ -157,14 +244,6 @@ make format
 make lint
 make test
 ```
-
-## Resume Summary
-
-Built a research-style molecular machine learning pipeline for USPTO reaction
-modeling using RDKit, PyTorch Geometric, graph neural networks, and optional
-PostgreSQL metadata storage. The project implements reaction SMILES parsing,
-graph featurization, reusable PyG datasets, baseline GNN models, training and
-evaluation scripts, and a roadmap toward graph-to-graph reaction prediction.
 
 ## Roadmap
 

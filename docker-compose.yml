@@ -1,17 +1,17 @@
 services:
   postgres:
     image: postgres:16
-    container_name: uspto-reaction-gnn-postgres
+    container_name: rxnforge-postgres
     environment:
-      POSTGRES_USER: reaction_gnn
-      POSTGRES_PASSWORD: reaction_gnn
-      POSTGRES_DB: reaction_gnn
+      POSTGRES_USER: rxnforge
+      POSTGRES_PASSWORD: rxnforge
+      POSTGRES_DB: rxnforge
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U reaction_gnn -d reaction_gnn"]
+      test: ["CMD-SHELL", "pg_isready -U rxnforge -d rxnforge"]
       interval: 10s
       timeout: 5s
       retries: 5
